@@ -16,7 +16,7 @@ The server listens on `0.0.0.0` so phones on the same LAN can connect using `htt
 
 ## Play
 
-- Choose 1–176 faces for AI portraits, or 1–50 for real photos/cartoons, and study/recall durations (1–3600 seconds each).
+- Choose 1–40 faces per round for any portrait style, and study/recall durations (1–3600 seconds each).
 - Choose **AI portraits** (default), **Real photos**, or **Cartoons**. All three sets are kept locally. Images load before the study timer starts; an image-loading failure is reported instead of silently substituting cartoons.
 - Study the names, then recall them with the same faces in a shuffled order. Each round assigns unique US-English first names randomly from separate male and female pools, matching each fictional character's generated profile.
 - Mouse wheel zooms the board from a grid to one face per row. Drag portraits/background to pan; use the scrollbar, keyboard arrows (with the board focused), or touch scrolling to browse. The size slider, +/−, Fit grid, and One face buttons also control zoom.
@@ -31,7 +31,7 @@ The cartoon set consists of 50 deterministic, locally generated SVG illustration
 
 The AI set includes 176 fictional portraits: the original 16-face sample plus ten more 16-face sheets. The repository includes only the individual JPEG crops used by the game in `ai-portraits/`. Original PNG sheets and sample PNG crops are kept on the development computer but excluded from Git. Sheets were generated with eight male characters in the top two rows and eight female characters in the bottom two rows. That generation layout supplies the name category, not automated gender inference.
 
-All 176 JPEGs are available in the game's random pool and can be used together in a single round. Separate pools of 100 male and 100 female first names keep every round's names unique. Portraits were cropped from contact sheets, so resolution varies by sheet and some generated faces may look similar. No AI calls or Internet access are needed during play.
+All 176 JPEGs remain available in the game's random pool; each round samples up to 40 faces. Separate pools of 100 male and 100 female first names keep every round's names unique. Portraits were cropped from contact sheets, so resolution varies by sheet and some generated faces may look similar. No AI calls or Internet access are needed during play.
 
 ### Photo assets
 
@@ -45,4 +45,4 @@ Random User states that its photos were selected from the authorized section of 
 npm test
 ```
 
-Tests cover unique sampling, gender-matched names across every portrait pool, all 176 AI JPEG assets, style-specific round limits, shuffled recall, face-based scoring, portrait consistency, and deadline boundaries.
+Tests cover unique sampling, gender-matched names across every portrait pool, all 176 AI JPEG assets, the 40-face round limit for every style, shuffled recall, face-based scoring, portrait consistency, and deadline boundaries.

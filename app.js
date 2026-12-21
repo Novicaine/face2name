@@ -1,4 +1,4 @@
-import { createRound, recallOrder, scoreRound, remainingSeconds } from "./game.js";
+import { createRound, recallOrder, scoreRound, remainingSeconds, MAX_FACES } from "./game.js";
 import { PORTRAITS, getPortraitSet } from "./portraits.js";
 
 const $ = id => document.getElementById(id);
@@ -36,10 +36,11 @@ function fillPortrait(container, id, style) {
 function updatePreview() {
   const style = $("settings").elements.style.value;
   const portraits = getPortraitSet(style);
-  $("face-count").max = portraits.length;
-  $("face-count").value = Math.min(Number($("face-count").value), portraits.length);
+  const max = Math.min(MAX_FACES, portraits.length);
+  $("face-count").max = max;
+  $("face-count").value = Math.min(Number($("face-count").value), max);
   $("face-count").dispatchEvent(new Event("input"));
-  $("face-count-max").textContent = `${portraits.length} · A full house`;
+  $("face-count-max").textContent = `${max} · A full house`;
   $("preview").replaceChildren();
   for (const [id, names] of [[7, { female: "Olivia", male: "Oliver" }], [22, { female: "Julia", male: "James" }], [36, { female: "Emma", male: "Ethan" }]]) {
     const card = document.createElement("div");

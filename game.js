@@ -1,5 +1,7 @@
 import { getPortraitSet } from "./portraits.js";
 
+export const MAX_FACES = 40;
+
 export const NAME_POOLS = {
   male: [
     "James", "Noah", "Liam", "Oliver", "Elijah", "William", "Henry", "Lucas", "Benjamin", "Theodore",
@@ -39,8 +41,9 @@ export function shuffle(items, random = Math.random) {
 
 export function createRound(count, random = Math.random, style = "cartoon") {
   const portraits = getPortraitSet(style);
-  if (!Number.isInteger(count) || count < 1 || count > portraits.length) {
-    throw new RangeError(`Choose between 1 and ${portraits.length} faces.`);
+  const max = Math.min(MAX_FACES, portraits.length);
+  if (!Number.isInteger(count) || count < 1 || count > max) {
+    throw new RangeError(`Choose between 1 and ${max} faces.`);
   }
   const names = {
     male: shuffle(NAME_POOLS.male, random),

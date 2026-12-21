@@ -4,8 +4,8 @@ import { readFile } from "node:fs/promises";
 import { createRound, recallOrder, scoreRound, remainingSeconds, NAME_POOLS } from "./game.js";
 import { PORTRAITS, PORTRAIT_PROFILES, PHOTO_PORTRAITS, AI_PORTRAITS, getPortraitSet, portrait } from "./portraits.js";
 
-test("rounds sample distinct faces and names, including the full 50-face pool", () => {
-  for (const count of [1, 8, 50]) {
+test("rounds sample distinct faces and names up to the 40-face cap", () => {
+  for (const count of [1, 8, 40]) {
     const round = createRound(count);
     assert.equal(round.length, count);
     assert.equal(new Set(round.map(face => face.id)).size, count);
@@ -13,13 +13,13 @@ test("rounds sample distinct faces and names, including the full 50-face pool", 
     assert.ok(round.every(face => PORTRAITS[face.id] === portrait(face.id)));
   }
   assert.equal(new Set(PORTRAITS).size, 50);
-  for (const count of [0, 51, 1.5, NaN]) assert.throws(() => createRound(count), RangeError);
+  for (const count of [0, 41, 51, 1.5, NaN]) assert.throws(() => createRound(count), RangeError);
 });
 
-test("names match the fictional portrait profiles and remain unique across all 50 faces", () => {
+test("names match the fictional portrait profiles and remain unique in capped rounds", () => {
   for (const random of [Math.random, () => 0, () => .999]) {
-    const round = createRound(50, random);
-    assert.equal(new Set(round.map(face => face.name)).size, 50);
+    const round = createRound(40, random);
+    assert.equal(new Set(round.map(face => face.name)).size, 40);
     for (const face of round) {
       const profile = PORTRAIT_PROFILES[face.id];
       assert.ok(NAME_POOLS[profile.gender].includes(face.name), `Face ${face.id} received ${face.name}`);
@@ -40,11 +40,11 @@ test("photo portraits use distinct local assets and distinct source images", () 
   assert.equal(new Set(PHOTO_PORTRAITS.map(photo => photo.sourceUrl)).size, 50);
 });
 
-test("all AI portraits are playable with unique matching names and stable recall identities", async () => {
+test("AI rounds keep unique matching names and stable identities with all 176 assets preserved", async () => {
   for (const random of [Math.random, () => 0, () => .999]) {
-    const round = createRound(176, random, "ai");
-    assert.equal(new Set(round.map(face => face.id)).size, 176);
-    assert.equal(new Set(round.map(face => face.name)).size, 176);
+    const round = createRound(40, random, "ai");
+    assert.equal(new Set(round.map(face => face.id)).size, 40);
+    assert.equal(new Set(round.map(face => face.name)).size, 40);
     for (const face of round) {
       assert.ok(NAME_POOLS[AI_PORTRAITS[face.id].gender].includes(face.name));
     }
@@ -58,12 +58,13 @@ test("all AI portraits are playable with unique matching names and stable recall
   assert.equal(AI_PORTRAITS.filter(photo => photo.gender === "female").length, 88);
 });
 
-test("portrait styles enforce their own round limits and reject invalid styles", () => {
+test("every portrait style accepts 40 faces and rejects larger rounds", () => {
   for (const style of ["cartoon", "photo", "ai"]) {
-    const max = getPortraitSet(style).length;
     assert.equal(createRound(1, Math.random, style).length, 1);
-    assert.equal(createRound(max, Math.random, style).length, max);
-    assert.throws(() => createRound(max + 1, Math.random, style), RangeError);
+    assert.equal(createRound(40, Math.random, style).length, 40);
+    for (const count of [41, getPortraitSet(style).length]) {
+      assert.throws(() => createRound(count, Math.random, style), /Choose between 1 and 40 faces/);
+    }
   }
   assert.throws(() => createRound(1, Math.random, "unknown"), RangeError);
 });
