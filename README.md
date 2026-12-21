@@ -31,9 +31,9 @@ The cartoon set consists of 50 deterministic, locally generated SVG illustration
 
 ### AI portraits
 
-The AI set includes 176 fictional portraits: the original 16-face sample plus ten more 16-face sheets. The repository includes only the individual JPEG crops used by the game in `ai-portraits/`. Original PNG sheets and sample PNG crops are kept on the development computer but excluded from Git. Sheets were generated with eight male characters in the top two rows and eight female characters in the bottom two rows. That generation layout supplies the name category, not automated gender inference.
+The AI set includes 177 fictional portraits: the original 16-face sample plus ten more 16-face sheets plus john lol. The repository includes only the individual JPEG crops used by the game in `ai-portraits/`. Original PNG sheets and sample PNG crops are kept on the development computer but excluded from Git. Sheets were generated with eight male characters in the top two rows and eight female characters in the bottom two rows. That generation layout supplies the name category, not automated gender inference.
 
-All 176 JPEGs remain available in the game's random pool; each round samples up to 40 faces. Separate pools of 100 male and 100 female first names keep every round's names unique. Portraits were cropped from contact sheets, so resolution varies by sheet and some generated faces may look similar. No AI calls or Internet access are needed during play.
+All 177 JPEGs remain available in the game's random pool; each round samples up to 40 faces. Separate pools of 100 male and 100 female first names keep every round's names unique. Portraits were cropped from contact sheets, so resolution varies by sheet and some generated faces may look similar. No AI calls or Internet access are needed during play.
 
 ### Photo assets
 
@@ -47,4 +47,4 @@ Random User states that its photos were selected from the authorized section of 
 npm test
 ```
 
-Tests cover unique sampling, gender-matched names across every portrait pool, all 176 AI JPEG assets, the 40-face round limit for every style, shuffled recall, face-based scoring, portrait consistency, and deadline boundaries.
+Tests cover unique sampling, gender-matched names across every portrait pool, all 177 AI JPEG assets, the 40-face round limit for every style, shuffled recall, face-based scoring, portrait consistency, and deadline boundaries.

@@ -66,7 +66,7 @@ export const PHOTO_PORTRAITS = PORTRAIT_PROFILES.map(({ gender }, id) => ({
   sourceUrl: `https://randomuser.me/api/portraits/${gender === "male" ? "men" : "women"}/${photoIndexes[gender]++}.jpg`,
 }));
 
-export const AI_PORTRAITS = Array.from({ length: 176 }, (_, id) => ({
+export const AI_PORTRAITS = Array.from({ length: 177 }, (_, id) => ({
   src: `ai-portraits/${id}.jpg`,
   gender: id % 16 < 8 ? "male" : "female",
 }));

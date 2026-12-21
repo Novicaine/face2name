@@ -50,7 +50,7 @@ test("portrait URLs resolve under both local root and GitHub Pages project paths
   }
 });
 
-test("AI rounds keep unique matching names and stable identities with all 176 assets preserved", async () => {
+test("AI rounds keep unique matching names and stable identities with all 177 assets preserved", async () => {
   for (const random of [Math.random, () => 0, () => .999]) {
     const round = createRound(40, random, "ai");
     assert.equal(new Set(round.map(face => face.id)).size, 40);
@@ -63,7 +63,7 @@ test("AI rounds keep unique matching names and stable identities with all 176 as
   }
   const images = await Promise.all(AI_PORTRAITS.map(photo => readFile(new URL(photo.src, import.meta.url))));
   assert.ok(images.every(image => image[0] === 0xff && image[1] === 0xd8 && image[2] === 0xff));
-  assert.equal(new Set(images.map(image => image.toString("base64"))).size, 176);
+  assert.equal(new Set(images.map(image => image.toString("base64"))).size, 177);
   assert.equal(AI_PORTRAITS.filter(photo => photo.gender === "male").length, 88);
   assert.equal(AI_PORTRAITS.filter(photo => photo.gender === "female").length, 88);
 });
