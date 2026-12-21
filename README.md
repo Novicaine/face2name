@@ -1,6 +1,6 @@
 # Face to Name
 
-A local JavaScript name-to-face memory game. No dependencies, accounts, external requests, or photo uploads.
+A JavaScript name-to-face memory game showing how to make simple games with AI.
 
 ## Run
 
