@@ -1,0 +1,10 @@
+# Keep generation originals locally; the game serves only the JPEG crops.
+ai-portraits/*.png
+
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

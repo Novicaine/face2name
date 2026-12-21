@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Face to Name — a little memory workout</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Face to Name home"><span class="brand-icon">f.</span> face to name<span class="brand-dot">.</span></a>
+    <span class="header-note">A LITTLE MEMORY WORKOUT</span>
+    <span class="local-pill"><span></span> All local. All yours.</span>
+  </header>
+  <main>
+    <section id="setup" class="setup">
+      <div class="intro">
+        <div class="eyebrow"><span class="small-line"></span> MEET. REMEMBER. MATCH.</div>
+        <h1>Good with faces.<br>Better with <em>names.</em></h1>
+        <p class="intro-copy">A few new faces. A little time to get acquainted.<br>See how many names you can bring back.</p>
+        <div class="preview" id="preview" aria-hidden="true"></div>
+        <div class="preview-caption"><span class="spark">✦</span> <span id="preview-caption">176 AI portraits. A different mix every round.</span></div>
+      </div>
+      <div class="settings-card">
+        <div class="eyebrow">MAKE IT YOURS</div>
+        <h2>Your next memory workout</h2>
+        <p class="muted">Set your pace. Then meet the crowd.</p>
+        <form id="settings">
+          <fieldset class="face-style">
+            <legend>Portrait style</legend>
+            <label><input type="radio" name="style" value="ai" checked> AI portraits</label>
+            <label><input type="radio" name="style" value="photo"> Real photos</label>
+            <label><input type="radio" name="style" value="cartoon"> Cartoons</label>
+          </fieldset>
+          <div class="setting">
+            <label for="face-count">How many faces? <output id="face-count-value" for="face-count">8 faces</output></label>
+            <input id="face-count" name="count" type="range" min="1" max="176" value="8">
+            <div class="range-labels"><span>1 · A friendly hello</span><span id="face-count-max">176 · A full house</span></div>
+          </div>
+          <div class="time-settings">
+            <label for="study-time">Study time<span class="input-wrap"><input id="study-time" name="study" type="number" min="1" max="3600" step="1" value="45" required><span>sec</span></span><small>Time to learn the names</small></label>
+            <label for="recall-time">Recall time<span class="input-wrap"><input id="recall-time" name="recall" type="number" min="1" max="3600" step="1" value="60" required><span>sec</span></span><small>Time to write them down</small></label>
+          </div>
+          <div class="how-it-works">
+            <div><span>01</span><p><strong>Meet the faces</strong>Study each face and its name.</p></div>
+            <div><span>02</span><p><strong>Make the match</strong>Same faces, shuffled. Type their names.</p></div>
+            <div><span>03</span><p><strong>See what stuck</strong>Check your score and learn the misses.</p></div>
+          </div>
+          <button class="primary start" type="submit">Let’s meet the faces <span>↗</span></button>
+          <p id="settings-error" class="settings-error" role="alert" hidden></p>
+          <p class="settings-footnote">No sign-up. No uploads. Just you and your memory.</p>
+          <p id="photo-credit" class="photo-credit" hidden><a href="https://randomuser.me/copyright" target="_blank" rel="noreferrer">Sample photos: Random User / UI Faces</a> · Names are fictional.</p>
+          <p id="ai-note" class="photo-credit">AI-generated fictional people. All portraits stored locally.</p>
+        </form>
+      </div>
+    </section>
+    <section id="game" class="game" hidden>
+      <div class="game-heading">
+        <div><div class="eyebrow" id="phase-label">01 / STUDY</div><h1 id="phase-title">Meet your new crowd.</h1><p id="phase-description" class="muted"></p></div>
+        <div id="timer-box" class="timer-box"><span id="timer-label">STUDY TIME LEFT</span><strong id="timer">0:45</strong><div class="timer-track"><div id="timer-progress"></div></div></div>
+        <div id="score-box" class="score-box" hidden><strong id="score"></strong><span id="score-caption"></span></div>
+      </div>
+      <div class="board-toolbar">
+        <span id="board-status"></span>
+        <div class="zoom-controls"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><input id="zoom" type="range" min="0" max="100" value="20" aria-label="Face size"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="fit" type="button">Fit grid</button><button id="single" type="button">One face</button></div>
+      </div>
+      <div id="board" class="board" tabindex="0" aria-label="Faces board. Mouse wheel to zoom; drag to pan, or use scrollbar and arrow keys."><div id="faces" class="faces"></div></div>
+      <div class="game-footer"><span>Scroll wheel to zoom · Drag to pan · Use the scrollbar to browse</span><div><button id="new-game" class="secondary" type="button">New round</button><button id="phase-action" class="primary" type="button">Ready to recall →</button></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>A name is a little connection. Practice making it stick.</span><span>Made for a more memorable hello <span class="spark">✦</span></span></footer>
+</body>
+</html>
