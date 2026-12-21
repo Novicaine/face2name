@@ -40,6 +40,16 @@ test("photo portraits use distinct local assets and distinct source images", () 
   assert.equal(new Set(PHOTO_PORTRAITS.map(photo => photo.sourceUrl)).size, 50);
 });
 
+test("portrait URLs resolve under both local root and GitHub Pages project paths", () => {
+  for (const base of ["http://127.0.0.1:3000/", "https://novicaine.github.io/face2name/"]) {
+    for (const photo of [...PHOTO_PORTRAITS, ...AI_PORTRAITS]) {
+      const resolved = new URL(photo.src, base);
+      assert.equal(resolved.href, `${base}${photo.src}`);
+      assert.ok(resolved.pathname.startsWith(new URL(base).pathname));
+    }
+  }
+});
+
 test("AI rounds keep unique matching names and stable identities with all 176 assets preserved", async () => {
   for (const random of [Math.random, () => 0, () => .999]) {
     const round = createRound(40, random, "ai");
@@ -51,7 +61,7 @@ test("AI rounds keep unique matching names and stable identities with all 176 as
     const results = scoreRound(recallOrder(round, random), new Map(round.map(face => [face.id, face.name])));
     assert.ok(results.every(face => face.correct));
   }
-  const images = await Promise.all(AI_PORTRAITS.map(photo => readFile(new URL(`.${photo.src}`, import.meta.url))));
+  const images = await Promise.all(AI_PORTRAITS.map(photo => readFile(new URL(photo.src, import.meta.url))));
   assert.ok(images.every(image => image[0] === 0xff && image[1] === 0xd8 && image[2] === 0xff));
   assert.equal(new Set(images.map(image => image.toString("base64"))).size, 176);
   assert.equal(AI_PORTRAITS.filter(photo => photo.gender === "male").length, 88);

@@ -14,6 +14,8 @@ Open http://127.0.0.1:3000. To use another port, run `$env:PORT=3001; npm start`
 
 The server listens on `0.0.0.0` so phones on the same LAN can connect using `http://<your-PC-LAN-IP>:3000`. Find the PC's Wi-Fi/Ethernet IPv4 address with `ipconfig`. If Windows Firewall blocks access, allow TCP port 3000 on private networks. Use a trusted network only: the game has no authentication. `0.0.0.0` is the listening address, not the address to open on your phone.
 
+For static hosting such as GitHub Pages, publish the repository root, including `ai-portraits/` and `photos/`. No Node.js runtime or build step is needed on the host. Portrait URLs are relative to the page so both domain-root and project paths (such as `/face2name/`) work.
+
 ## Play
 
 - Choose 1–40 faces per round for any portrait style, and study/recall durations (1–3600 seconds each).

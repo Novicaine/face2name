@@ -13,7 +13,7 @@ for (let id = 0; id < 50; id++) {
   files.set(`/photos/${id}.jpg`, [`photos/${id}.jpg`, "image/jpeg"]);
 }
 for (const portrait of AI_PORTRAITS) {
-  files.set(portrait.src, [portrait.src.slice(1), "image/jpeg"]);
+  files.set(`/${portrait.src}`, [portrait.src, "image/jpeg"]);
 }
 const port = Number(process.env.PORT || 3000);
 http.createServer(async (req, res) => {

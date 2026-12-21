@@ -10,7 +10,7 @@ for (let start = 0; start < PHOTO_PORTRAITS.length; start += 4) {
     if (bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) {
       throw new Error(`Expected JPEG data from ${photo.sourceUrl}`);
     }
-    await writeFile(new URL(`.${photo.src}`, import.meta.url), bytes);
+    await writeFile(new URL(photo.src, import.meta.url), bytes);
   }));
   console.log(`Saved ${Math.min(start + 4, PHOTO_PORTRAITS.length)} / ${PHOTO_PORTRAITS.length} photos`);
 }
