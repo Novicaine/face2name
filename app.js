@@ -274,11 +274,6 @@ $("zoom-out").addEventListener("click", () => setZoom(zoom - 10));
 $("zoom-in").addEventListener("click", () => setZoom(zoom + 10));
 $("fit").addEventListener("click", () => setZoom(20));
 $("single").addEventListener("click", () => setZoom(100));
-board.addEventListener("wheel", event => {
-  if (event.ctrlKey) return;
-  event.preventDefault();
-  setZoom(zoom - Math.sign(event.deltaY) * 5, event.clientY - board.getBoundingClientRect().top);
-}, { passive: false });
 board.addEventListener("pointerdown", event => {
   if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("input") || event.offsetX >= board.clientWidth && event.target === board) return;
   drag = { x: event.clientX, y: event.clientY, left: board.scrollLeft, top: board.scrollTop };

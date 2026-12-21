@@ -21,7 +21,7 @@ For static hosting such as GitHub Pages, publish the repository root, including 
 - Choose 1–40 faces per round for any portrait style, and study/recall durations (1–3600 seconds each).
 - Choose **AI portraits** (default), **Real photos**, or **Cartoons**. All three sets are kept locally. Images load before the study timer starts; an image-loading failure is reported instead of silently substituting cartoons.
 - Study the names, then recall them with the same faces in a shuffled order. Each round assigns unique US-English first names randomly from separate male and female pools, matching each fictional character's generated profile.
-- Mouse wheel zooms the board from a grid to one face per row. Drag portraits/background to pan; use the scrollbar, keyboard arrows (with the board focused), or touch scrolling to browse. The size slider, +/−, Fit grid, and One face buttons also control zoom.
+- Use the mouse wheel, scrollbar, keyboard arrows (with the board focused), or touch scrolling to browse. Drag portraits/background to pan. The size slider, +/−, Fit grid, and One face buttons control zoom.
 - Enter advances to the next answer. Answers stay attached to their faces while zooming.
 - Timers advance automatically; you can also end either phase early. Recall time starts when the recall phase is displayed, including after returning from a background tab.
 - Results accept names ignoring capitalization and surrounding whitespace, but require correct spelling. Green checks mark matches; red crosses show wrong or blank answers alongside the correct names.
